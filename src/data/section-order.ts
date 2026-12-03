@@ -4,11 +4,13 @@ export enum Section {
   Portfolio = "portfolio",
   Publication = "publication",
   Art = "art",
+  Projects = "projects",
 }
 
 export const sectionOrder = [
-  Section.Education,
+  Section.Projects,
   Section.Publication,
   Section.Experience,
+  Section.Education,
   Section.Art,
 ];

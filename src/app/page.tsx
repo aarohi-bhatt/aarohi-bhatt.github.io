@@ -10,6 +10,8 @@ import { portfolioData } from "@/data/portfolio";
 import { sectionOrder, Section } from "@/data/section-order";
 import { artData } from "@/data/art";
 import { SectionNav, NavItem } from "@/components/section-nav";
+import { projectData } from "@/data/projects";
+import { ProjectEntry } from "@/components/project-entry";
 
 const sectionLabels: Record<Section, string> = {
   [Section.Education]: "Education",
@@ -17,6 +19,7 @@ const sectionLabels: Record<Section, string> = {
   [Section.Experience]: "Experience",
   [Section.Art]: "Art",
   [Section.Portfolio]: "Portfolio",
+  [Section.Projects]: "Projects",
 };
 
 const sectionHasContent: Record<Section, boolean> = {
@@ -25,6 +28,7 @@ const sectionHasContent: Record<Section, boolean> = {
   [Section.Experience]: experienceData.length > 0,
   [Section.Art]: artData.length > 0,
   [Section.Portfolio]: false,
+  [Section.Projects]: projectData.length > 0,
 };
 
 const navItems: NavItem[] = [
@@ -41,7 +45,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#FFFCF8]">
       {/* Don't have a great call on whether max-w-screen-xl is better */}
-      <div className="max-w-screen-lg mx-auto px-8 py-14 md:py-18">
+      <div className="max-w-screen-lg mx-auto px-8 pt-4 pb-14 md:py-18">
         <SectionNav items={navItems} variant="bar" />
         {/* Grid Layout */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2">
@@ -178,6 +182,21 @@ export default function Home() {
                                 {piece.description}
                               </p>
                             </a>
+                          ))}
+                        </div>
+                      </section>
+                    )
+                  );
+                case Section.Projects:
+                  return (
+                    projectData.length > 0 && (
+                      <section key={sectionName} id={sectionName} className="scroll-mt-16 md:scroll-mt-10">
+                        <h2 className="font-serif text-md mb-6 tracking-wide uppercase">
+                          Projects
+                        </h2>
+                        <div className="space-y-10">
+                          {projectData.map((project) => (
+                            <ProjectEntry key={project.title} project={project} />
                           ))}
                         </div>
                       </section>
