@@ -57,7 +57,11 @@ export const metadata: Metadata = {
     siteName: aboutMe.name,
     title: customMetadata.title || aboutMe.name,
     description: customMetadata.description,
-    images: aboutMe.imageUrl ? [aboutMe.imageUrl] : undefined,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: aboutMe.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: aboutMe.twitterUsername ? `@${aboutMe.twitterUsername}` : undefined,
   },
 };
 

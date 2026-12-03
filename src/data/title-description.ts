@@ -4,7 +4,7 @@ export interface CustomMetadata {
 }
 
 export const customMetadata: CustomMetadata = {
-  title: "Aarohi Bhatt | Columbia CS, AI for Medicine",
+  title: "Aarohi Bhatt | Physician and MS Computer Science student, Columbia",
   description:
-    "Aarohi Bhatt is an MBBS-trained physician and MS Computer Science student at Columbia University, formerly a radiology research fellow at the University of Washington, interested in causal biological systems, simulating biology, and early disease detection.",
+    "Aarohi Bhatt is a physician (MBBS) and MS Computer Science student at Columbia University working on AI for early disease detection and faster treatments for rare diseases. Previously a postdoctoral scholar in radiology at the University of Washington.",
 };
